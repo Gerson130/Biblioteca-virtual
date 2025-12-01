@@ -1,0 +1,28 @@
+extends ../layout/layout
+
+block content
+  header.mt-3.mb-4.text-center
+    h1 Agregar Nuevo Autor
+
+  // Alerta de éxito
+  #successAlert.alert.alert-success.alert-dismissible.fade.d-none(role="alert")
+    | Autor registrado correctamente.
+
+  // Formulario
+  form#formAutor.row.g-3.needs-validation(novalidate)
+
+    .col-md-6
+      label.form-label(for="nombreAutor") Nombre del Autor
+      input#nombreAutor.form-control(type="text" name="nombre" required)
+      .invalid-feedback Por favor ingresa el nombre.
+
+    .col-md-6
+      label.form-label(for="nacionalidadAutor") Nacionalidad
+      input#nacionalidadAutor.form-control(type="text" name="nacionalidad" required)
+      .invalid-feedback Por favor ingresa una nacionalidad.
+
+    .col-12
+      button.btn.btn-primary(type="submit") Registrar Autor
+
+  // Tu JavaScript
+  script(src="/js/agregar_autor.js")

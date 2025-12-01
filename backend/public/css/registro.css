@@ -1,0 +1,72 @@
+body {
+    background: url("public/img/image1.jpg") no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+    /* Capa semitransparente con blur */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: -1;
+}
+
+/* Contenedor principal */
+main {
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center;     /* Centra verticalmente */
+    min-height: calc(100vh - 60px); /* deja espacio visible arriba */
+    padding: 40px 0;
+    margin-top: 30px; /* 🔹 separación desde la parte superior */
+}
+
+    /* Cuadro con la tabla */
+.tabla-container {
+    width: 90%;
+    max-width: 1200px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+    /* Pequeña animación al pasar el cursor */
+.tabla-container:hover {
+    transform: scale(1.01);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+    /* Título */
+h4 {
+    font-weight: 600;
+    color: #0d6efd;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+    /* Tabla */
+table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+thead {
+    background-color: #0d6efd;
+    color: white;
+}
+
+tbody tr:hover {
+    background-color: rgba(13, 110, 253, 0.1);
+    transition: background-color 0.2s;
+}

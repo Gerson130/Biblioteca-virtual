@@ -1,0 +1,26 @@
+extends ../layout/layout
+
+block content
+  main.container.mt-5
+    .tabla-container
+      h4.text-center.mb-4 Lista de Libros Solicitados
+
+      .table-responsive
+        table#tablaLibros.table.table-striped.table-hover.align-middle.text-center
+          thead
+            tr
+              th(scope="col") Nombre del Libro
+              th(scope="col") Valor
+              th(scope="col") Fecha
+              th(scope="col") Solicitante
+
+          tbody
+          each item in reservas
+            tr
+              td= item.titulo_libro
+              td= item.precio_libro
+              td= item.fecha
+              td= item.nombre_usuario
+
+  // Script propio (si tienes uno)
+  script(src="/js/tabla.js" defer)

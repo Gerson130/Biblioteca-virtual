@@ -1,0 +1,120 @@
+body {
+    background: url("/img/image1.jpg") no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    /* estos estaban en el segundo body */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+/* Capa semitransparente con blur */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.4); /* capa clara */
+    backdrop-filter: blur(8px); /* efecto de difuminado */
+    z-index: -1; /* para que quede detrás del contenido */
+}
+
+    /* Contenedor principal */
+main, header {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+}
+
+.card {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.confirm-modal{
+    position: fixed;
+    inset: 0;
+    /*display: none; /* oculto por defecto */
+    align-items: center;
+    justify-content: center;
+    z-index: 1200;
+}
+
+/* overlay difuminado */
+.confirm-modal::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+}
+
+/* caja del modal */
+.confirm-modal__content{
+    position: relative;
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.25rem;
+    max-width: 420px;
+    width: calc(100% - 40px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+/* acciones alineadas a la derecha */
+.confirm-modal__actions{
+    display: flex;
+    gap: .5rem;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+/* clase para mostrar */
+.confirm-modal.show{
+    display: flex;
+}
+
+/* css/prestamo.css */
+
+
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card-title {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #e9ecef;
+}
+
+.alert-success {
+    font-weight: 500;
+}
+
+#identificador {
+    display: none;
+}

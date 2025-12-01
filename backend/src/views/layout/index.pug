@@ -1,0 +1,33 @@
+extends layout
+
+block content
+  .text-center
+    h1.mb-4 Bienvenido a la Librería
+    p.lead Aquí puedes gestionar tus libros, ver descripciones y revisar las reservas.
+
+  hr.my-4
+
+  .row.text-center
+    .col-md-4
+      .card.shadow-sm
+        .card-body
+          i.fas.fa-book.fa-3x.mb-3
+          h5 Agregar Libro
+          p Registra un nuevo libro en el sistema.
+          a.btn.btn-primary(href="/guardar/libro") Agregar Libro
+
+    .col-md-4
+      .card.shadow-sm
+        .card-body
+          i.fas.fa-info-circle.fa-3x.mb-3
+          h5 Descripción
+          p Revisa la información detallada de los libros.
+          a.btn.btn-secondary(href="/ver/libros") Ver Descripción
+
+    .col-md-4
+      .card.shadow-sm
+        .card-body
+          i.fas.fa-list-check.fa-3x.mb-3
+          h5 Reservas
+          p Consulta el registro de libros reservados.
+          a.btn.btn-success(href="/registro/reserva") Ver Reservas

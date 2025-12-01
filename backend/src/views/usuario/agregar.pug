@@ -1,0 +1,43 @@
+extends ../layout/layout
+
+block content
+  header.mt-3.mb-4.text-center
+    h1 Agregar Nuevo Usuario
+
+  // Alerta de éxito
+  #successAlert.alert.alert-success.alert-dismissible.fade.d-none(role="alert")
+    | Usuario registrado correctamente.
+
+  // Formulario
+  form#formUsuario.row.g-3.needs-validation(novalidate)
+    .col-md-6
+      label.form-label(for="rutUsuario") RUT
+      // El RUT en Chile: números + guion + dígito verificador
+      input#rutUsuario.form-control(type="text" name="rut" required pattern="^[0-9]+-[0-9kK]{1}$" placeholder="Ej: 12345678-9")
+      .invalid-feedback Por favor ingresa un RUT válido (ej: 12345678-9).
+
+    .col-md-6
+      label.form-label(for="correoUsuario") Correo
+      input#correoUsuario.form-control(type="email" name="correo" required placeholder="ejemplo@correo.com")
+      .invalid-feedback Por favor ingresa un correo válido.
+
+    .col-md-6
+      label.form-label(for="nombreUsuario") Nombre
+      input#nombreUsuario.form-control(type="text" name="nombre" required)
+      .invalid-feedback Por favor ingresa el nombre.
+
+    .col-md-8
+      label.form-label(for="direccionUsuario") Dirección
+      input#direccionUsuario.form-control(type="text" name="direccion" required)
+      .invalid-feedback Por favor ingresa una dirección.
+
+    .col-md-8
+      label.form-label(for="telefonoUsuario") Teléfono
+      input#telefonoUsuario.form-control(type="tel" name="telefono" required pattern="^[0-9]{9}$" placeholder="Ej: 912345678")
+      .invalid-feedback Por favor ingresa un teléfono válido (9 dígitos).
+
+    .col-12
+      button.btn.btn-primary(type="submit") Registrar Usuario
+
+  // Tu JavaScript
+  script(src="/js/agregar_usuario.js")

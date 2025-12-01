@@ -1,0 +1,49 @@
+extends ../layout/layout
+
+block content
+  header.mt-3.mb-4.text-center
+    h1 Agregar Nuevo Libro
+
+  // Alerta de éxito
+  #successAlert.alert.alert-success.alert-dismissible.fade.d-none(role="alert")
+    | Libro registrado correctamente.
+
+  // Formulario
+  form#formLibro.row.g-3.needs-validation(novalidate)
+    .col-md-6
+      label.form-label(for="tituloLibro") Título del Libro
+      input#tituloLibro.form-control(type="text" name="titulo" required)
+      .invalid-feedback Por favor ingresa el título del libro.
+
+    .col-md-8
+      label.form-label(for="descripcionLibro") Descripción
+      input#descripcionLibro.form-control(type="text" name="descripcion" required)
+      .invalid-feedback Por favor ingresa una descripción.
+
+    .col-md-6s
+      label.form-label(for="autorLibro") Autor
+      select#autorLibro.form-select(name="autor" required aria-label="Default select example")
+        each item in autores
+          option= item.nombre
+
+    .col-md-4
+      label.form-label(for="valorLibro") Valor
+      input#valorLibro.form-control(type="number" name="precio" required)
+      .invalid-feedback Por favor ingresa el valor del libro.
+
+    .col-md-8
+      label.form-label(for="categoriaLibro") Categoría
+      input#categoriaLibro.form-control(type="text" name="categoria" required)
+      .invalid-feedback Por favor ingresa una categoría.
+
+    .col-md-4
+      label.form-label(for="estadoLibro") Estado
+      select#estadoLibro.form-select(name="estado" required aria-label="Default select example")
+        option(value="1") Disponible
+        option(value="2") No Disponible
+
+    .col-12
+      button.btn.btn-primary(type="submit") Registrar Libro
+
+  // Tu JavaScript
+  script(src="/js/agregar.js")
